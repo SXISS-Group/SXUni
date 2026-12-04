@@ -13,14 +13,14 @@
 | Rust | adler2 | 2.0.1 | 0BSD OR MIT OR Apache-2.0 | a21c914647d3, 3c160092b803, 30fefc3a7d6a |
 | Rust | aho-corasick | 1.1.5 | Unlicense OR MIT | 65314a6c9668, 154c1af2b38e, ca2abdf69588 |
 | Rust | alloc-no-stdlib | 3.0.0 | BSD-3-Clause | 6c91ec82929f |
-| Rust | alloc-stdlib | 0.3.0 | BSD-3-Clause | См. пакет |
+| Rust | alloc-stdlib | 0.3.0 | BSD-3-Clause | 6c91ec82929f |
 | Rust | android-native-keyring-store | 2.0.0 | MIT OR Apache-2.0 | 6f77b6a48094, b5e6923cd7c0 |
 | Rust | android_system_properties | 0.1.6 | MIT OR Apache-2.0 | dd0815108f8e, af6e2a74133b |
 | Rust | anyhow | 1.0.104 | MIT OR Apache-2.0 | 95bd3988beee, 30fefc3a7d6a |
 | Rust | arc-swap | 1.9.5 | MIT OR Apache-2.0 | 769f80b5bcb4, 0f1d575cfca3 |
 | Rust | asn1-rs | 0.7.2 | MIT OR Apache-2.0 | 769f80b5bcb4, 9206df1d7be3 |
 | Rust | asn1-rs-derive | 0.6.0 | MIT OR Apache-2.0 | 769f80b5bcb4, 9206df1d7be3 |
-| Rust | asn1-rs-impl | 0.2.0 | MIT/Apache-2.0 | См. пакет |
+| Rust | asn1-rs-impl | 0.2.0 | MIT/Apache-2.0 | 9206df1d7be3, 769f80b5bcb4 |
 | Rust | async-trait | 0.1.92 | MIT OR Apache-2.0 | 95bd3988beee, 30fefc3a7d6a |
 | Rust | atomic-waker | 1.1.2 | Apache-2.0 OR MIT | 769f80b5bcb4, 30fefc3a7d6a, 20746cc8a2fd |
 | Rust | axum | 0.7.9 | MIT | 9892851f8e80 |
@@ -160,11 +160,11 @@
 | Rust | jiff-tzdb | 0.1.10 | Unlicense OR MIT | 65314a6c9668, 154c1af2b38e, ca2abdf69588 |
 | Rust | jiff-tzdb-platform | 0.1.3 | Unlicense OR MIT | 65314a6c9668, 154c1af2b38e, ca2abdf69588 |
 | Rust | jni | 0.21.1 | MIT/Apache-2.0 | 769f80b5bcb4, 6c1dcd86d8ae |
-| Rust | jni | 0.22.4 | MIT OR Apache-2.0 | См. пакет |
-| Rust | jni-macros | 0.22.4 | MIT OR Apache-2.0 | См. пакет |
+| Rust | jni | 0.22.4 | MIT OR Apache-2.0 | 6c1dcd86d8ae, 769f80b5bcb4 |
+| Rust | jni-macros | 0.22.4 | MIT OR Apache-2.0 | 6c1dcd86d8ae, 769f80b5bcb4 |
 | Rust | jni-sys | 0.3.1 | MIT OR Apache-2.0 | c5accbbd8546, 3a771adcf280 |
 | Rust | jni-sys | 0.4.1 | MIT OR Apache-2.0 | c5accbbd8546, 3a771adcf280 |
-| Rust | jni-sys-macros | 0.4.1 | MIT OR Apache-2.0 | См. пакет |
+| Rust | jni-sys-macros | 0.4.1 | MIT OR Apache-2.0 | 3a771adcf280, c5accbbd8546 |
 | Rust | json-patch | 4.2.0 | MIT/Apache-2.0 | c5accbbd8546, 19328c46c44f |
 | Rust | jsonptr | 0.7.1 | MIT OR Apache-2.0 | ae8de7e1b783, 055a17110636 |
 | Rust | keyboard-types | 0.8.3 | MIT OR Apache-2.0 | 769f80b5bcb4, 31dbbab009f1 |
@@ -190,9 +190,9 @@
 | Rust | miniz_oxide | 0.9.1 | MIT OR Zlib OR Apache-2.0 | 7427abc63036, 0cec06e0e55f, ac9859ce4e9a, eac3911cc3d4 |
 | Rust | mio | 1.2.5 | MIT | c804065b0956 |
 | Rust | muda | 0.20.0 | Apache-2.0 OR MIT | 769f80b5bcb4, 859a90323b68, b99f9d43803f |
-| Rust | ndk | 0.9.0 | MIT OR Apache-2.0 | См. пакет |
-| Rust | ndk-context | 0.1.1 | MIT OR Apache-2.0 | См. пакет |
-| Rust | ndk-sys | 0.6.0+11769913 | MIT OR Apache-2.0 | См. пакет |
+| Rust | ndk | 0.9.0 | MIT OR Apache-2.0 | 1847e0e06981, 43070e2d4e53 |
+| Rust | ndk-context | 0.1.1 | MIT OR Apache-2.0 | 1847e0e06981, 43070e2d4e53 |
+| Rust | ndk-sys | 0.6.0+11769913 | MIT OR Apache-2.0 | 1847e0e06981, 43070e2d4e53 |
 | Rust | new_debug_unreachable | 1.0.6 | MIT | 42d8a095dbff |
 | Rust | nom | 7.1.3 | MIT | e9f8a16f9ed6 |
 | Rust | num-bigint | 0.4.8 | MIT OR Apache-2.0 | 769f80b5bcb4, 14435fbcd271 |
@@ -246,14 +246,14 @@
 | Rust | reqwest | 0.12.28 | MIT OR Apache-2.0 | 2db114247fb5, 54987d63f266 |
 | Rust | reqwest | 0.13.5 | MIT OR Apache-2.0 | 2db114247fb5, bde59a7e336f |
 | Rust | ring | 0.17.14 | Apache-2.0 AND ISC | edb9c6dbff46, f3ba8fc296a9, 07414b6c33f3 |
-| Rust | rrule | 0.14.0 | MIT OR Apache-2.0 | См. пакет |
+| Rust | rrule | 0.14.0 | MIT OR Apache-2.0 | 692d9b60f226, b7ddf042a93d |
 | Rust | rusqlite | 0.43.0 | MIT | 6061b8ea5b16 |
 | Rust | rustc-hash | 2.1.3 | Apache-2.0 OR MIT | 95bd3988beee, 30fefc3a7d6a |
 | Rust | rusticata-macros | 4.1.0 | MIT/Apache-2.0 | 769f80b5bcb4, 9206df1d7be3 |
 | Rust | rustls | 0.23.46 | Apache-2.0 OR ISC OR MIT | 769f80b5bcb4, af6da3f3f6b4, a3320aa8d192 |
 | Rust | rustls-pki-types | 1.16.0 | MIT OR Apache-2.0 | 925e846006fd, c5e7f780f961 |
 | Rust | rustls-platform-verifier | 0.7.1 | MIT OR Apache-2.0 | 43070e2d4e53, 6205904d5539 |
-| Rust | rustls-platform-verifier-android | 0.2.0 | MIT OR Apache-2.0 | См. пакет |
+| Rust | rustls-platform-verifier-android | 0.2.0 | MIT OR Apache-2.0 | 6205904d5539, 43070e2d4e53 |
 | Rust | rustls-webpki | 0.103.17 | ISC | 3ac27594ed56 |
 | Rust | rustversion | 1.0.23 | MIT OR Apache-2.0 | 95bd3988beee, 30fefc3a7d6a |
 | Rust | ryu | 1.0.23 | Apache-2.0 OR BSL-1.0 | 95bd3988beee, 8d8291caf1ce |
@@ -264,8 +264,8 @@
 | Rust | schemars_derive | 0.8.22 | MIT | 1ddb39b2b497 |
 | Rust | scopeguard | 1.2.0 | MIT OR Apache-2.0 | 769f80b5bcb4, 1a6aa2616e74 |
 | Rust | scraper | 0.29.0 | ISC | 1480f3f404a7 |
-| Rust | selectors | 0.38.0 | MPL-2.0 | См. пакет |
-| Rust | selectors | 0.41.0 | MPL-2.0 | См. пакет |
+| Rust | selectors | 0.38.0 | MPL-2.0 | c76f740d1521 |
+| Rust | selectors | 0.41.0 | MPL-2.0 | c76f740d1521 |
 | Rust | semver | 1.0.28 | MIT OR Apache-2.0 | 95bd3988beee, 30fefc3a7d6a |
 | Rust | serde | 1.0.229 | MIT OR Apache-2.0 | 95bd3988beee, 30fefc3a7d6a |
 | Rust | serde-untagged | 0.1.9 | MIT OR Apache-2.0 | 95bd3988beee, 30fefc3a7d6a |
@@ -363,9 +363,9 @@
 | Rust | web_atoms | 0.2.6 | MIT OR Apache-2.0 | 769f80b5bcb4, 35af0fd88338 |
 | Rust | web_atoms | 0.3.0 | MIT OR Apache-2.0 | 769f80b5bcb4, 35af0fd88338 |
 | Rust | webpki-roots | 1.0.12 | CDLA-Permissive-2.0 | d30183ec6610 |
-| Rust | webview2-com | 0.39.1 | MIT | См. пакет |
-| Rust | webview2-com-macros | 0.8.1 | MIT | См. пакет |
-| Rust | webview2-com-sys | 0.39.1 | MIT | См. пакет |
+| Rust | webview2-com | 0.39.1 | MIT | 008f1b11c6d1 |
+| Rust | webview2-com-macros | 0.8.1 | MIT | 008f1b11c6d1 |
+| Rust | webview2-com-sys | 0.39.1 | MIT | 008f1b11c6d1 |
 | Rust | winapi-util | 0.1.11 | Unlicense OR MIT | 65314a6c9668, 739620ea44ad, ca2abdf69588 |
 | Rust | window-vibrancy | 0.8.1 | Apache-2.0 OR MIT | 769f80b5bcb4, b46700117441, bb8278137f73 |
 | Rust | windows | 0.62.2 | MIT OR Apache-2.0 | 72de958052e4, d9a1b1e30d63 |
@@ -447,4 +447,4 @@
 | npm | yargs | 15.4.1 | MIT | f5b5e0e777c1 |
 | npm | yargs-parser | 18.1.3 | ISC | 59f5ade0fa9a |
 
-Без отдельного текста рядом с манифестом выявлены 15 пакетов. Для них требуется проверка исходных пакетов и встроенных уведомлений.
+Для пакетов без текста в crate использованы фиксированные upstream-ревизии и текст Mozilla Public License 2.0. Для компонентов MPL сохраняй уведомления и доступ к соответствующим исходникам покрытых файлов.
