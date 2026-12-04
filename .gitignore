@@ -33,3 +33,5 @@ output/stage04-*/
 /Личность Арии/
 src-tauri/gen/schemas/
 output/stage03-regression/
+
+/src-tauri/gen/android/app/src/main/assets/licenses/
