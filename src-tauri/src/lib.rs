@@ -935,7 +935,12 @@ mod navigation_tests {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    #[cfg(target_os = "windows")]
+    let builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
+    #[cfg(any(target_os = "windows", target_os = "android"))]
+    let builder = builder.manage(release_metadata::Installer::default());
+    builder
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri::plugin::Builder::<tauri::Wry>::new("sx-navigation")
             .on_navigation(|_, url| allowed_webview_navigation(url))
@@ -998,6 +1003,10 @@ pub fn run() {
             sync_schedule,
             reschedule_windows_notifications,
             release_metadata::check_release_metadata,
+            release_metadata::stage_windows_update,
+            release_metadata::stage_android_update,
+            release_metadata::cancel_windows_update,
+            release_metadata::install_windows_update,
             open_external_https,
             upsert_manual_lesson,
             delete_lesson,

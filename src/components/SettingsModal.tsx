@@ -126,6 +126,7 @@ export const SettingsModal: React.FC<Props> = ({
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [legalDocument, setLegalDocument] = useState<"inter" | "third-party" | null>(null);
   const updateResult = React.useSyncExternalStore(releaseCheck.subscribe, releaseCheck.get);
+  const updateChannel = profile.app_update_preview ? "preview" : "stable";
   const universityUrl = RUSSIAN_UNIVERSITIES.find((item) =>
     item.provider === profile.uni_provider && item.name === profile.uni_name)?.defaultUrl;
   const [groups, setGroups] = useState<UniGroupItem[]>([]);
@@ -545,13 +546,28 @@ export const SettingsModal: React.FC<Props> = ({
                   <h4 className="font-semibold">Обновления приложения</h4>
                   <dl className="grid gap-2 sm:grid-cols-2 text-sm">
                     <div><dt className="text-textMuted">Версия</dt><dd>{appUpdateConfig.version}</dd></div>
-                    <div><dt className="text-textMuted">Канал</dt><dd>Стабильный</dd></div>
+                    <div><dt className="text-textMuted">Канал</dt><dd><UI.Select aria-label="Канал обновлений" value={updateChannel}
+                      disabled={updateResult.checking || updateResult.downloading} onChange={(event) => {
+                        const next = event.target.value === "preview";
+                        updateField("app_update_preview", next);
+                        void releaseCheck.run(next ? "preview" : "stable");
+                      }}>
+                      <option value="stable">Стабильный</option><option value="preview">Предварительный</option>
+                    </UI.Select></dd></div>
                     <div><dt className="text-textMuted">Статус</dt><dd role="status">{updateResult.message}</dd></div>
                     <div><dt className="text-textMuted">Последняя успешная проверка</dt><dd>{updateResult.checkedAt ? new Date(updateResult.checkedAt).toLocaleString("ru") : "Проверок пока не было"}</dd></div>
                   </dl>
                   <label className="flex items-center gap-2"><UI.Switch checked={Boolean(profile.app_update_auto_check)}
                     onChange={(event) => updateField("app_update_auto_check", event.target.checked)} /> Автоматическая проверка</label>
-                  <UI.Button onClick={() => void releaseCheck.run()}>Проверить обновления</UI.Button>
+                  <UI.Button disabled={updateResult.checking || updateResult.downloading} onClick={() => void releaseCheck.run(updateChannel)}>Проверить обновления</UI.Button>
+                  {updateResult.release && !updateResult.downloading && !updateResult.ready &&
+                    <UI.Button onClick={() => void releaseCheck.download(updateChannel)}>Загрузить обновление</UI.Button>}
+                  {updateResult.downloading && <>
+                    <progress aria-label="Загрузка обновления" value={updateResult.progress?.[1] ? updateResult.progress[0] : undefined}
+                      max={updateResult.progress?.[1] ?? undefined} />
+                    <UI.Button onClick={() => void releaseCheck.cancel()}>Отменить загрузку</UI.Button>
+                  </>}
+                  {updateResult.ready && <UI.Button onClick={() => void releaseCheck.install()}>Подтвердить установку</UI.Button>}
                 </section>
                 <section className="sx-surface p-4 space-y-2">
                   <h4 className="font-semibold">Источник и история изменений</h4>

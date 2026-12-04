@@ -109,6 +109,7 @@ export interface UserProfile {
   notify_before_start: boolean;
   notify_windows?: boolean;
   app_update_auto_check?: boolean;
+  app_update_preview?: boolean;
   schedule_refresh_minutes?: number | null;
   schedule_refresh_focus?: boolean;
   quiet_hours_start?: string | null;
@@ -213,6 +214,7 @@ export interface AiChatMessage {
 }
 
 export interface SXUniNativeBridge {
+  installStagedUpdate?: () => string;
   notificationHistory?: () => string;
   syncNativeData(jsonPayload: string): boolean;
   triggerHaptic(pattern: string): void;

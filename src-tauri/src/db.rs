@@ -978,6 +978,7 @@ pub fn default_fallback_profile() -> UserProfile {
         notify_before_start: false,
         notify_windows: false,
         app_update_auto_check: false,
+        app_update_preview: false,
         schedule_refresh_minutes: None,
         schedule_refresh_focus: false,
         quiet_hours_start: None,

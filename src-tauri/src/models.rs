@@ -157,6 +157,8 @@ pub struct UserProfile {
     #[serde(default)]
     pub app_update_auto_check: bool,
     #[serde(default)]
+    pub app_update_preview: bool,
+    #[serde(default)]
     pub schedule_refresh_minutes: Option<u16>,
     #[serde(default)]
     pub schedule_refresh_focus: bool,

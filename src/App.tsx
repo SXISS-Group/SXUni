@@ -166,12 +166,14 @@ export const App: React.FC = () => {
   const refreshOnFocus = bootState?.profile?.schedule_refresh_focus ?? false;
   const refreshProvider = bootState?.profile?.uni_provider;
   const checkAppUpdates = bootState?.profile?.app_update_auto_check;
+  const previewUpdates = bootState?.profile?.app_update_preview;
   useEffect(() => {
     if (!checkAppUpdates) return;
-    void releaseCheck.run();
-    const timer = window.setInterval(() => void releaseCheck.run(), 24 * 60 * 60 * 1000);
+    const channel = previewUpdates ? "preview" : "stable";
+    void releaseCheck.run(channel);
+    const timer = window.setInterval(() => void releaseCheck.run(channel), 24 * 60 * 60 * 1000);
     return () => window.clearInterval(timer);
-  }, [checkAppUpdates]);
+  }, [checkAppUpdates, previewUpdates]);
   useEffect(() => {
     if (!isAndroidDevice()) return;
     const readBackgroundSchedule = () => {

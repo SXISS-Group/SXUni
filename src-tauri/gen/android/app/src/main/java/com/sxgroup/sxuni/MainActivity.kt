@@ -21,6 +21,41 @@ import org.json.JSONObject
 
 class SXUniJsBridge(private val activity: MainActivity) {
     @JavascriptInterface
+    @Suppress("DEPRECATION")
+    fun installStagedUpdate(): String {
+        return try {
+            val apk = java.io.File(activity.cacheDir, "sxuni-update/verified.apk")
+            val manager = activity.packageManager
+            val info = manager.getPackageArchiveInfo(apk.absolutePath, PackageManager.GET_SIGNING_CERTIFICATES)
+                ?: return "APK не прошёл проверку Android"
+            val installed = manager.getPackageInfo(activity.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+            if (info.packageName != activity.packageName || info.longVersionCode <= installed.longVersionCode) {
+                return "Пакет или код версии APK несовместим"
+            }
+            val expected = installed.signingInfo?.apkContentsSigners?.toSet()
+            val verified = if (Build.VERSION.SDK_INT >= 36) {
+                PackageManager.getVerifiedSigningInfo(apk.absolutePath, android.content.pm.SigningInfo.VERSION_SIGNING_BLOCK_V2)
+            } else info.signingInfo
+            if (expected.isNullOrEmpty() || verified?.apkContentsSigners?.toSet() != expected) {
+                return "Подпись APK отличается от установленного приложения"
+            }
+            if (!manager.canRequestPackageInstalls()) {
+                val settings = android.content.Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    android.net.Uri.parse("package:" + activity.packageName))
+                activity.runOnUiThread { runCatching { activity.startActivity(settings) } }
+                return "Разреши установку для SXUni в системных настройках и повтори действие"
+            }
+            val uri = androidx.core.content.FileProvider.getUriForFile(activity, activity.packageName + ".fileprovider", apk)
+            val intent = android.content.Intent(android.content.Intent.ACTION_VIEW)
+                .setDataAndType(uri, "application/vnd.android.package-archive")
+                .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            if (intent.resolveActivity(manager) == null) return "Системный установщик APK недоступен"
+            activity.runOnUiThread { runCatching { activity.startActivity(intent) } }
+            ""
+        } catch (_: Exception) { "Не удалось проверить APK или открыть системный установщик" }
+    }
+
+    @JavascriptInterface
     fun notificationHistory(): String = SXUniStorage.notificationHistory(activity.applicationContext)
 
     @JavascriptInterface
