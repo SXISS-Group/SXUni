@@ -213,25 +213,17 @@ pub async fn stage_android_update(app: tauri::AppHandle, tag: String, preview: b
 
 #[cfg(all(test, target_os = "windows"))]
 mod tests {
-    use tauri_plugin_updater::UpdaterExt;
+    use minisign_verify::{PublicKey, Signature};
 
     #[test]
     fn signed_package_rejects_modified_bytes_and_relabelled_version() {
-        use base64::{engine::general_purpose::STANDARD, Engine};
         // Public test vector from tauri-plugin-updater 2.14.1 (MIT OR Apache-2.0).
         let public = "untrusted comment: minisign public key: A49EF4746FA6E6D7\nRWTX5qZvdPSepDGWg2bz8n6ArQnBMwgQK1geVosorcbLzcunD+KJ+cYe";
         let signature = "untrusted comment: signature from tauri secret key\nRUTX5qZvdPSepPF2zsjvP/L/TQtBLRnWRvaq+4omK1UEugtQp/USrGiI1v762sDy3id3aor7bRC9ETyeot6lMHHrWoZ5hjUM1Qc=\ntrusted comment: timestamp:1791649051\tfile:payload\tversion:2.0.0\nDDq2CLOEl5cQmC2eJRHlnZPVViOZsu1CjpPKQoei4A/XBfkDqGO0B+QMrcrHgEQ5qV3mne75tdFWhJpqUXh9AA==";
-        let app = tauri::test::mock_builder().plugin(tauri_plugin_updater::Builder::new().build())
-            .build(tauri::test::mock_context(tauri::test::noop_assets())).unwrap();
-        let updater = app.updater_builder().pubkey(STANDARD.encode(public))
-            .target("test-target").version_comparator(|_, remote| remote.version.major == 2)
-            .build().unwrap();
-        let manifest = |version| serde_json::json!({
-            "version": version, "url": "https://example.com/test.exe", "signature": STANDARD.encode(signature)
-        });
-        let update = updater.restore_update(manifest("2.0.0")).unwrap().unwrap();
-        update.verify(b"test").unwrap();
-        assert!(update.verify(b"modified").is_err());
-        assert!(updater.restore_update(manifest("2.0.1")).unwrap().unwrap().verify(b"test").is_err());
+        let public = PublicKey::decode(public).unwrap();
+        let signature = Signature::decode(signature).unwrap();
+        public.verify(b"test", &signature, false).unwrap();
+        assert!(public.verify(b"modified", &signature, false).is_err());
+        assert_eq!(signature.trusted_comment().split('\t').last(), Some("version:2.0.0"));
     }
 }

@@ -42,15 +42,14 @@ class SXUniJsBridge(private val activity: MainActivity) {
             if (!manager.canRequestPackageInstalls()) {
                 val settings = android.content.Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                     android.net.Uri.parse("package:" + activity.packageName))
-                activity.runOnUiThread { runCatching { activity.startActivity(settings) } }
+                activity.startActivity(settings)
                 return "Разреши установку для SXUni в системных настройках и повтори действие"
             }
             val uri = androidx.core.content.FileProvider.getUriForFile(activity, activity.packageName + ".fileprovider", apk)
             val intent = android.content.Intent(android.content.Intent.ACTION_VIEW)
                 .setDataAndType(uri, "application/vnd.android.package-archive")
                 .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            if (intent.resolveActivity(manager) == null) return "Системный установщик APK недоступен"
-            activity.runOnUiThread { runCatching { activity.startActivity(intent) } }
+            activity.startActivity(intent)
             ""
         } catch (_: Exception) { "Не удалось проверить APK или открыть системный установщик" }
     }

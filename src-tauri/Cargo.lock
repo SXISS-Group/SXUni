@@ -4623,7 +4623,6 @@ version = "4.0.0"
 dependencies = [
  "axum",
  "axum-server",
- "base64 0.22.1",
  "bytes",
  "chrono",
  "csv",
@@ -4633,6 +4632,7 @@ dependencies = [
  "local-ip-address",
  "mailrs-ical",
  "mdns-sd",
+ "minisign-verify",
  "reqwest 0.12.28",
  "rrule",
  "rusqlite",
