@@ -35,7 +35,15 @@ if ($ExistingApk) {
     $output = Join-Path $PSScriptRoot "src-tauri/gen/android/app/build/outputs/apk/universal/$variant"
     $argsForTauri = @('run', 'tauri', '--', 'android', 'build', '--apk', '--target', 'aarch64')
     if (-not $Release) { $argsForTauri += '--debug' }
-    & npm @argsForTauri | Out-Host
+    $buildFlags = @('CARGO_ENCODED_RUSTFLAGS', 'CARGO_PROFILE_RELEASE_DEBUG', 'CARGO_PROFILE_RELEASE_STRIP')
+    $savedFlags = @{}
+    foreach ($flag in $buildFlags) { $savedFlags[$flag] = [Environment]::GetEnvironmentVariable($flag) }
+    try {
+        if ($Release) { . "$PSScriptRoot/Build-ReleasePaths.ps1" }
+        & npm @argsForTauri | Out-Host
+    } finally {
+        foreach ($flag in $buildFlags) { [Environment]::SetEnvironmentVariable($flag, $savedFlags[$flag]) }
+    }
     if ($LASTEXITCODE -ne 0) { throw "Tauri Android build failed ($LASTEXITCODE)." }
 
     # Gradle can reuse an up-to-date APK without changing its timestamp.

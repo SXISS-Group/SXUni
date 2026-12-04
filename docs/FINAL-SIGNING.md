@@ -29,3 +29,19 @@ PowerShell запрашивает пароль Android Keystore с маскир�
 ```
 
 `releases/SHA256SUMS.txt` содержит суммы существующих EXE и .sig, подписанного Android APK и архива уведомлений.
+
+
+## Подпись проверенных пакетов без пересборки
+
+Укажи новый EXE без файла .sig и проверенный неподписанный APK. Сценарий копирует EXE в releases, подписывает его для Windows Updater, проверяет подпись Android и создаёт SHA256SUMS.txt. Используй SHA‑256 проверенного комплекта для выбора входных файлов. Существующий предыдущий APK можно передать для сверки сертификатов.
+
+```powershell
+.\Build-OfficialRelease.ps1 `
+  -WindowsKeyDirectory $windowsKeyDirectory `
+  -UnsignedWindowsInstaller $installer `
+  -ExistingAndroidApk $unsignedApk `
+  -AndroidKeystore $androidKeystore `
+  -PreviousAndroidApk $previousReleaseApk
+```
+
+Релизные сценарии задают remap-path-prefix для путей рабочего дерева, Cargo, Rustup и профиля. Проверяй содержимое APK и извлечённого NSIS перед подписанием. Из корня проекта запусти python tools/audit_release_paths.py и передай файлы для проверки. PDB и журналы сборки не входят в комплект.

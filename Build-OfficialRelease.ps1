@@ -1,9 +1,12 @@
 ﻿#Requires -Version 7.1
 [CmdletBinding(DefaultParameterSetName = 'Build')]
 param(
-    [Parameter(Mandatory, ParameterSetName = 'Build')][string]$WindowsKeyDirectory,
+    [Parameter(Mandatory, ParameterSetName = 'Build')]
+    [Parameter(Mandatory, ParameterSetName = 'SignExisting')][string]$WindowsKeyDirectory,
+    [Parameter(Mandatory, ParameterSetName = 'SignExisting')][string]$UnsignedWindowsInstaller,
     [Parameter(Mandatory, ParameterSetName = 'Resume')][string]$ExistingWindowsInstaller,
-    [Parameter(Mandatory, ParameterSetName = 'Resume')][string]$ExistingAndroidApk,
+    [Parameter(Mandatory, ParameterSetName = 'Resume')]
+    [Parameter(Mandatory, ParameterSetName = 'SignExisting')][string]$ExistingAndroidApk,
     [Parameter(Mandatory)][string]$AndroidKeystore,
     [string]$AndroidKeyAlias = 'sxuni',
     [string]$PreviousAndroidApk,
@@ -23,6 +26,10 @@ if ($PSCmdlet.ParameterSetName -eq 'Resume') {
     }
 } else {
     $WindowsKeyDirectory = (Resolve-Path -LiteralPath $WindowsKeyDirectory).Path
+    if ($PSCmdlet.ParameterSetName -eq 'SignExisting') {
+        $UnsignedWindowsInstaller = (Resolve-Path -LiteralPath $UnsignedWindowsInstaller).Path
+        $ExistingAndroidApk = (Resolve-Path -LiteralPath $ExistingAndroidApk).Path
+    }
 }
 Push-Location $PSScriptRoot
 $previousPersona = $env:SXUNI_ARIA_PERSONA_DIR
@@ -35,13 +42,24 @@ try {
     }
     $env:PATH = (Join-Path $env:JAVA_HOME 'bin') + ';' + $env:PATH
     Remove-Item Env:SXUNI_ARIA_PERSONA_DIR -ErrorAction SilentlyContinue
-    if ($PSCmdlet.ParameterSetName -eq 'Build') {
+    if ($PSCmdlet.ParameterSetName -ne 'Resume') {
         $publicKey = Join-Path $WindowsKeyDirectory 'windows-updater.key.pub'
         $env:SXUNI_WINDOWS_UPDATER_PUBLIC_KEY = (Get-Content -Raw -LiteralPath $publicKey).Trim()
         if (-not $env:SXUNI_WINDOWS_UPDATER_PUBLIC_KEY) { throw 'Windows Updater public key is empty.' }
 
         $version = (Get-Content -LiteralPath package.json -Raw | ConvertFrom-Json).version
-        $installer = & ./Build-PC.ps1 -Official | Select-Object -Last 1
+        if ($PSCmdlet.ParameterSetName -eq 'Build') {
+            $installer = & ./Build-PC.ps1 -Official | Select-Object -Last 1
+        } else {
+            $source = Get-Item -LiteralPath $UnsignedWindowsInstaller
+            if ($source.Extension -ne '.exe' -or $source.VersionInfo.ProductVersion -ne $version) {
+                throw "Ожидался установщик EXE версии $version."
+            }
+            $releaseDir = Join-Path $PSScriptRoot 'releases'
+            New-Item -ItemType Directory -Path $releaseDir -Force | Out-Null
+            $installer = Join-Path $releaseDir ("SXUni-Setup-Windows-x64-{0}.exe" -f (Get-Date -Format 'yyyyMMdd-HHmmssfff'))
+            [IO.File]::Copy($source.FullName, $installer)
+        }
         if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) { throw 'NSIS installer was not produced.' }
 
         $previousSigner = $env:TAURI_SIGNING_PRIVATE_KEY_PATH

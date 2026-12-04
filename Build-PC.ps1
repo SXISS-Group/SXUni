@@ -12,7 +12,15 @@ if ($Debug) {
 
 & "$PSScriptRoot/Generate-InstallerAssets.ps1" -ProjectRoot $PSScriptRoot
 $buildStart = [DateTime]::UtcNow
-& npm run tauri -- build --bundles nsis
+$buildFlags = @('CARGO_ENCODED_RUSTFLAGS', 'CARGO_PROFILE_RELEASE_DEBUG', 'CARGO_PROFILE_RELEASE_STRIP')
+$savedFlags = @{}
+foreach ($flag in $buildFlags) { $savedFlags[$flag] = [Environment]::GetEnvironmentVariable($flag) }
+try {
+    . "$PSScriptRoot/Build-ReleasePaths.ps1"
+    & npm run tauri -- build --bundles nsis | Out-Host
+} finally {
+    foreach ($flag in $buildFlags) { [Environment]::SetEnvironmentVariable($flag, $savedFlags[$flag]) }
+}
 if ($LASTEXITCODE -ne 0) { throw "Windows installer build failed ($LASTEXITCODE)." }
 $installers = @(Get-ChildItem -LiteralPath "$PSScriptRoot/src-tauri/target/release/bundle/nsis" -Filter '*.exe' -File |
     Where-Object LastWriteTimeUtc -GE $buildStart)
