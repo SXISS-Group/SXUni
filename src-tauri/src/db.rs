@@ -928,6 +928,30 @@ mod tests {
     }
 
     #[test]
+    fn failed_schedule_refresh_preserves_cached_lessons_and_last_success() {
+        let db = AppDatabase::new(":memory:".into()).unwrap();
+        let mut profile = default_fallback_profile();
+        profile.uni_provider = "tsuab".into();
+        db.save_profile(&profile).unwrap();
+        let mut cached = lesson("tsuab-cached", "2026-11-23", "Math");
+        cached.group_name = profile.group_name.clone();
+        let success = db.save_refreshed_schedule(&profile, &[cached], false, "Online", &[])
+            .unwrap().unwrap();
+        db.update_note_and_deadline("tsuab-cached", Some("synthetic note".into()), None).unwrap();
+
+        let fallback = db.save_refreshed_schedule(&profile, &[], true, "Network unavailable", &[])
+            .unwrap().unwrap();
+
+        assert!(fallback.is_offline_fallback);
+        assert_eq!(fallback.last_sync_timestamp, success.last_sync_timestamp);
+        assert_eq!(fallback.last_sync_human, success.last_sync_human);
+        let lessons = db.get_lessons().unwrap();
+        assert_eq!(lessons.len(), 1);
+        assert_eq!(lessons[0].id, "tsuab-cached");
+        assert_eq!(lessons[0].note.as_deref(), Some("synthetic note"));
+    }
+
+    #[test]
     fn backup_omits_secrets_and_older_notes_do_not_win() {
         let db = AppDatabase::new(":memory:".into()).unwrap();
         let mut profile = default_fallback_profile();
