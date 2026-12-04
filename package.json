@@ -1,0 +1,48 @@
+{
+  "name": "sxuni",
+  "private": true,
+  "version": "4.0.0",
+  "description": "SXUni — Сверхбыстрое кроссплатформенное расписание вузов и СПО России (SX-Group)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "android:init": "tauri android init",
+    "android:dev": "tauri android dev",
+    "android:build": "tauri android build --apk",
+    "test:design": "npm test --workspaces"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.1.0",
+    "framer-motion": "^11.11.17",
+    "jsqr": "^1.4.0",
+    "lucide-react": "^0.460.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@sx-group/design-system": "0.1.0",
+    "@sx-group/update": "0.1.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.6.3",
+    "vite": "^7.3.8"
+  },
+  "workspaces": [
+    "sx-modules/sx-design-system",
+    "sx-modules/sx-ui",
+    "sx-modules/sx-theme",
+    "sx-modules/sx-motion",
+    "sx-modules/sx-update"
+  ]
+}

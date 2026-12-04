@@ -1,0 +1,27 @@
+@font-face {
+  font-family: "Inter Variable";
+  src: url("./fonts/InterVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Variable";
+  src: url("./fonts/InterVariable-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --sx-font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --sx-type-page: clamp(1.5rem, 3vw, 1.75rem);
+  --sx-type-section: 1.125rem;
+  --sx-type-card: 1rem;
+  --sx-type-body: .9375rem;
+  --sx-type-control: .875rem;
+  --sx-type-caption: .8125rem;
+  --sx-leading-body: 1.5;
+  --sx-weight-heading: 600;
+  --sx-weight-control: 500;
+}
+.sx-tabular { font-variant-numeric: tabular-nums; }

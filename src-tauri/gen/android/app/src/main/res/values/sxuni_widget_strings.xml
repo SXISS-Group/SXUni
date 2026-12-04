@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_lesson_label">SXUni: Следующая пара (2×2)</string>
+    <string name="widget_next_lesson_desc">Ближайшая или текущая пара, обратный отсчёт, аудитория и корпус</string>
+    <string name="widget_akriya_label">SXUni: Сводка от Арии (2×2)</string>
+    <string name="widget_akriya_desc">Количество пар, время, актуальная погода и мини-комментарий Арии</string>
+    <string name="widget_day_timer_label">SXUni: День и таймер (4×2..4×4)</string>
+    <string name="widget_day_timer_desc">Растягиваемый виджет с таймером пары и списком занятий с перерывами</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="4dp"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp"
+    android:paddingTop="5dp"
+    android:paddingBottom="5dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/widget_row_bg">
+
+    <TextView
+        android:id="@+id/w_row_time"
+        android:layout_width="42dp"
+        android:layout_height="wrap_content"
+        android:text="08:30"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:textColor="#B892FF" />
+
+    <TextView
+        android:id="@+id/w_row_subject"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp"
+        android:text="Предмет"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:textColor="#F5F3FF"
+        android:singleLine="true"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/w_row_room"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ауд. 101"
+        android:textSize="10sp"
+        android:textColor="#A79EC7"
+        android:singleLine="true" />
+</LinearLayout>

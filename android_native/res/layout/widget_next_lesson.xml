@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_next_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="13dp"
+    android:background="@drawable/widget_glass_bg">
+
+    <TextView
+        android:id="@+id/w_next_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="СЛЕДУЮЩАЯ ПАРА"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.06"
+        android:textColor="#B892FF"
+        android:singleLine="true" />
+
+    <TextView
+        android:id="@+id/w_next_timer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Через 15 мин"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:singleLine="true" />
+
+    <TextView
+        android:id="@+id/w_next_subject"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="6dp"
+        android:text="Загрузка расписания..."
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="#F5F3FF"
+        android:maxLines="2"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/w_next_room"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:background="@drawable/widget_row_bg"
+        android:text="Ауд. —"
+        android:textSize="11sp"
+        android:textColor="#D4CBEF"
+        android:singleLine="true"
+        android:ellipsize="end" />
+</LinearLayout>

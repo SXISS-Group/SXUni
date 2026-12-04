@@ -1,0 +1,16 @@
+{
+  "name": "@sx-group/motion",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./styles.css": "./styles.css"
+  },
+  "scripts": {
+    "test": "node --test index.test.ts"
+  },
+  "peerDependencies": {
+    "react": "^18 || ^19",
+    "framer-motion": "^11 || ^12"
+  }
+}

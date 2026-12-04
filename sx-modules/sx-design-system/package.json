@@ -1,0 +1,17 @@
+{
+  "name": "@sx-group/design-system",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./styles.css": "./styles.css"
+  },
+  "scripts": {
+    "test": "node --test index.test.ts"
+  },
+  "dependencies": {
+    "@sx-group/ui": "^0.1.0",
+    "@sx-group/theme": "^0.1.0",
+    "@sx-group/motion": "^0.1.0"
+  }
+}

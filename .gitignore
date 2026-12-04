@@ -1,0 +1,35 @@
+
+# Локальные ключи подписи и релизы
+signing/
+releases/
+node_modules/
+dist/
+target/
+build/
+.gradle/
+.kotlin/
+.tauri/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.pfx
+*.p12
+*.key
+*.sxuni
+*.sqlite*
+*.db
+local.properties
+key.properties
+keystore.properties
+.playwright-cli/
+output/playwright/
+
+output/stage03-native/
+output/stage04-*/
+/Личность Арии/
+src-tauri/gen/schemas/
+output/stage03-regression/
