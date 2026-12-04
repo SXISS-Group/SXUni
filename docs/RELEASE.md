@@ -1,9 +1,9 @@
-# Подготовка SXUni к публикации
+# Сборка SXUni из исходников
 
-Для официальной сборки Windows запусти `./Build-PC.ps1 -Official`, для Android debug — `./Build-Android.ps1 -Official`. Задай `SXUNI_ARIA_PERSONA_DIR` с путём к внешней папке. Официальная сборка требует непустые UTF-8 ARIA-CORE.md и ARIA-SXUNI.md, а также VERSION формата major.minor.patch. Обычная сборка без комплекта использует нейтрального ассистента. Пользовательский промпт имеет приоритет. Текст подключённого комплекта можно извлечь из бинарника.
+Windows требует Node.js 24, Rust с MSVC, Visual Studio Build Tools с C++ и WebView2. Выполни npm ci и запусти Build-PC.ps1 из PowerShell 7.1 или новее.
 
-Для распространения официальной сборки под GPL-3.0-only консервативный вариант — включить в соответствующий исходный код точные входные файлы личности, использованные для сборки. Если комплект должен оставаться приватным, публичный GPL-бинарник следует собирать с нейтральной личностью; отдельные условия официальной поставки возможны только после проверки прав и совместимости зависимостей. [GPLv3, разделы 1 и 6](https://www.gnu.org/licenses/gpl-3.0.html)
+Для Android настрой ANDROID_HOME и JAVA_HOME. Установи платформу SDK 37, Build-Tools и NDK 30.0.16248370, добавь Rust-таргет aarch64-linux-android. После npm ci запусти Build-Android.ps1 для сборки debug ARM64.
 
-Windows и Android сохраняют идентификатор `com.sxgroup.sxuni`, назначенный код Android — 4000000. Среда сборки Windows требует Node.js 24, Rust MSVC, Visual Studio Build Tools с C++ и WebView2. Выполни `npm ci`, затем `powershell -ExecutionPolicy Bypass -File ./Build-PC.ps1`. Для Android настрой `ANDROID_HOME`, `JAVA_HOME`, `NDK_HOME`, установи Rust-таргет `aarch64-linux-android` и выполни `./Build-Android.ps1`. Для релиза добавь `-Release -KeystorePath <оригинальный файл> -KeyAlias <псевдоним>`. Пароль принимает apksigner интерактивно.
+Актуальная личность Арии берётся из aria-persona. Этот каталог содержит два текста и файл VERSION, использованные официальной сборкой. Для релизной подписи используй [FINAL-SIGNING.md](FINAL-SIGNING.md), а для манифеста Updater — [UPDATES.md](UPDATES.md).
 
-Пустой приватный репозиторий SXISS-Group/SXUni создан. Публикация выполняется отдельно, после приёмки. Пакет релиза включает Windows NSIS x64, подписанный Android ARM64, SHA-256, журнал изменений и соответствующий исходный код с актуальной личностью Арии. Для сборки и подписи используй [FINAL-SIGNING.md](FINAL-SIGNING.md), а для метаданных Updater — [UPDATES.md](UPDATES.md).
+Выпуск включает Windows NSIS x64, подпись Updater, подписанный Android APK, архив лицензий и SHA256SUMS.txt. Соответствующие исходники находятся в теге релиза.
