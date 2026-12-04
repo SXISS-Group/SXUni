@@ -6,4 +6,4 @@ SXUni by SX Group is a local-first timetable, notebook and optional AI study ass
 
 SXUni requires no SX Group account, advertisements, or subscription. External AI providers may require an API key and bill independently.
 
-See the [build and release guide](docs/RELEASE.md), [privacy notes](PRIVACY.md), and [module overview](docs/MODULES.md). Windows uses the NSIS installer. Android requires an ARM64 device with API 29 or newer and a compatible APK signature for in-place upgrades. Public downloads and repository links become available after publication. The project license is pending approval.
+See the [build and release guide](docs/RELEASE.md), [privacy notes](PRIVACY.md), and [module overview](docs/MODULES.md). Windows uses the NSIS installer. Android requires an ARM64 device with API 29 or newer and a compatible APK signature for in-place upgrades. Public downloads and repository links become available after publication. SXUni and the Aria materials in aria-persona are licensed under [GPL-3.0-only](LICENSE). Independent SX modules use MIT OR Apache-2.0. See the [third-party notices](THIRD_PARTY_NOTICES.md).

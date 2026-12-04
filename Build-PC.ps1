@@ -2,9 +2,7 @@ param([switch]$Debug, [switch]$Official)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
-if ($Official -and -not $env:SXUNI_ARIA_PERSONA_DIR) {
-    throw 'Set SXUNI_ARIA_PERSONA_DIR to the approved Aria persona directory for an official build.'
-}
+if ($Official) { $env:SXUNI_REQUIRE_ARIA_PERSONA = '1' }
 
 if ($Debug) {
     & npm run tauri -- build --debug --no-bundle

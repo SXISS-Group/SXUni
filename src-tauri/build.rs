@@ -5,7 +5,7 @@ fn main() {
     let directory = configured
         .map(std::path::PathBuf::from)
         .map(|path| if path.is_absolute() { path } else { root.join("..").join(path) })
-        .unwrap_or_else(|| root.join("../Личность Арии"));
+        .unwrap_or_else(|| root.join("../aria-persona"));
     println!("cargo:rerun-if-env-changed=SXUNI_ARIA_PERSONA_DIR");
     println!("cargo:rerun-if-env-changed=SXUNI_REQUIRE_ARIA_PERSONA");
     let parts: Vec<_> = ["ARIA-CORE.md", "ARIA-SXUNI.md", "VERSION"].iter().map(|name| {

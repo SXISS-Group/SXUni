@@ -1,6 +1,7 @@
 [package]
 name = "sxuni"
 version = "4.0.0"
+license = "GPL-3.0-only"
 description = "SXUni Cross-Platform Schedule App by SX-Group"
 authors = ["SX-Group (SXISS)"]
 edition = "2021"

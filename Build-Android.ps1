@@ -7,9 +7,7 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
-if (($Official -or $Release) -and -not $env:SXUNI_ARIA_PERSONA_DIR) {
-    throw 'Set SXUNI_ARIA_PERSONA_DIR to the approved Aria persona directory for an official build.'
-}
+if ($Official -or $Release) { $env:SXUNI_REQUIRE_ARIA_PERSONA = '1' }
 
 if (-not $env:ANDROID_HOME) { throw 'Set ANDROID_HOME to the Android SDK path.' }
 if (-not $env:JAVA_HOME) { throw 'Set JAVA_HOME to the JDK path.' }
