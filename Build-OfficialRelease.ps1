@@ -1,11 +1,29 @@
-[CmdletBinding()]
+﻿#Requires -Version 7.1
+[CmdletBinding(DefaultParameterSetName = 'Build')]
 param(
-    [Parameter(Mandatory)][string]$WindowsKeyDirectory,
+    [Parameter(Mandatory, ParameterSetName = 'Build')][string]$WindowsKeyDirectory,
+    [Parameter(Mandatory, ParameterSetName = 'Resume')][string]$ExistingWindowsInstaller,
+    [Parameter(Mandatory, ParameterSetName = 'Resume')][string]$ExistingAndroidApk,
     [Parameter(Mandatory)][string]$AndroidKeystore,
-    [string]$AndroidKeyAlias = 'sxuni'
+    [string]$AndroidKeyAlias = 'sxuni',
+    [string]$PreviousAndroidApk,
+    [switch]$SeparateAndroidKeyPassword
 )
 
 $ErrorActionPreference = 'Stop'
+$AndroidKeystore = (Resolve-Path -LiteralPath $AndroidKeystore).Path
+if ($PreviousAndroidApk) { $PreviousAndroidApk = (Resolve-Path -LiteralPath $PreviousAndroidApk).Path }
+if ($PSCmdlet.ParameterSetName -eq 'Resume') {
+    $installer = (Resolve-Path -LiteralPath $ExistingWindowsInstaller).Path
+    $ExistingAndroidApk = (Resolve-Path -LiteralPath $ExistingAndroidApk).Path
+    if ([IO.Path]::GetDirectoryName($installer) -ne (Join-Path $PSScriptRoot 'releases') -or
+        [IO.Path]::GetExtension($installer) -ne '.exe' -or
+        -not (Test-Path -LiteralPath "$installer.sig" -PathType Leaf)) {
+        throw 'Укажи установщик EXE из releases с существующим файлом .sig рядом.'
+    }
+} else {
+    $WindowsKeyDirectory = (Resolve-Path -LiteralPath $WindowsKeyDirectory).Path
+}
 Push-Location $PSScriptRoot
 $previousPersona = $env:SXUNI_ARIA_PERSONA_DIR
 $previousRequired = $env:SXUNI_REQUIRE_ARIA_PERSONA
@@ -17,28 +35,38 @@ try {
     }
     $env:PATH = (Join-Path $env:JAVA_HOME 'bin') + ';' + $env:PATH
     Remove-Item Env:SXUNI_ARIA_PERSONA_DIR -ErrorAction SilentlyContinue
-    $publicKey = Join-Path $WindowsKeyDirectory 'windows-updater.key.pub'
-    $env:SXUNI_WINDOWS_UPDATER_PUBLIC_KEY = (Get-Content -Raw -LiteralPath $publicKey).Trim()
-    if (-not $env:SXUNI_WINDOWS_UPDATER_PUBLIC_KEY) { throw 'Windows Updater public key is empty.' }
+    if ($PSCmdlet.ParameterSetName -eq 'Build') {
+        $publicKey = Join-Path $WindowsKeyDirectory 'windows-updater.key.pub'
+        $env:SXUNI_WINDOWS_UPDATER_PUBLIC_KEY = (Get-Content -Raw -LiteralPath $publicKey).Trim()
+        if (-not $env:SXUNI_WINDOWS_UPDATER_PUBLIC_KEY) { throw 'Windows Updater public key is empty.' }
 
-    $version = (Get-Content -LiteralPath package.json -Raw | ConvertFrom-Json).version
-    $installer = & ./Build-PC.ps1 -Official | Select-Object -Last 1
-    if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) { throw 'NSIS installer was not produced.' }
+        $version = (Get-Content -LiteralPath package.json -Raw | ConvertFrom-Json).version
+        $installer = & ./Build-PC.ps1 -Official | Select-Object -Last 1
+        if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) { throw 'NSIS installer was not produced.' }
 
-    $previousSigner = $env:TAURI_SIGNING_PRIVATE_KEY_PATH
-    $previousPassword = $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD
-    try {
-        $env:TAURI_SIGNING_PRIVATE_KEY_PATH = Join-Path $WindowsKeyDirectory 'windows-updater.key'
-        $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = Read-Host 'Пароль ключа Windows Updater' -MaskInput
-        & npm run tauri -- signer sign --app-version $version $installer
-        if ($LASTEXITCODE) { throw "Windows Updater signing failed ($LASTEXITCODE)." }
-    } finally {
-        $env:TAURI_SIGNING_PRIVATE_KEY_PATH = $previousSigner
-        $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = $previousPassword
+        $previousSigner = $env:TAURI_SIGNING_PRIVATE_KEY_PATH
+        $previousPassword = $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+        try {
+            $env:TAURI_SIGNING_PRIVATE_KEY_PATH = Join-Path $WindowsKeyDirectory 'windows-updater.key'
+            $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = Read-Host 'Пароль ключа Windows Updater' -MaskInput
+            & npm run tauri -- signer sign --app-version $version $installer
+            if ($LASTEXITCODE) { throw "Windows Updater signing failed ($LASTEXITCODE)." }
+        } finally {
+            $env:TAURI_SIGNING_PRIVATE_KEY_PATH = $previousSigner
+            $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = $previousPassword
+        }
     }
 
-    $apk = & ./Build-Android.ps1 -Release -Official -KeystorePath $AndroidKeystore -KeyAlias $AndroidKeyAlias |
-        Select-Object -Last 1
+    $androidArgs = @{
+        Release = $true
+        Official = $true
+        KeystorePath = $AndroidKeystore
+        KeyAlias = $AndroidKeyAlias
+    }
+    if ($ExistingAndroidApk) { $androidArgs.ExistingApk = $ExistingAndroidApk }
+    if ($PreviousAndroidApk) { $androidArgs.PreviousApk = $PreviousAndroidApk }
+    if ($SeparateAndroidKeyPassword) { $androidArgs.SeparateKeyPassword = $true }
+    $apk = & ./Build-Android.ps1 @androidArgs | Select-Object -Last 1
     if (-not (Test-Path -LiteralPath $apk -PathType Leaf)) { throw 'Signed APK was not produced.' }
     $notices = Join-Path $PSScriptRoot 'releases/SXUni-Licenses.zip'
     Compress-Archive -LiteralPath @(
