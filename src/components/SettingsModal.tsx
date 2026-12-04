@@ -1,4 +1,4 @@
-import { appUpdateConfig } from "../lib/updateConfig";
+import { appUpdateConfig, releaseCheck } from "../lib/updateConfig";
 import interLicense from "@sx-group/theme/OFL-Inter.txt?raw";
 import thirdPartyNotices from "../../THIRD_PARTY_NOTICES.md?raw";
 import { ExternalLink as BrowserLink } from "./ExternalLink";
@@ -125,6 +125,7 @@ export const SettingsModal: React.FC<Props> = ({
   const [resetting, setResetting] = useState(false);
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [legalDocument, setLegalDocument] = useState<"inter" | "third-party" | null>(null);
+  const updateResult = React.useSyncExternalStore(releaseCheck.subscribe, releaseCheck.get);
   const universityUrl = RUSSIAN_UNIVERSITIES.find((item) =>
     item.provider === profile.uni_provider && item.name === profile.uni_name)?.defaultUrl;
   const [groups, setGroups] = useState<UniGroupItem[]>([]);
@@ -545,18 +546,21 @@ export const SettingsModal: React.FC<Props> = ({
                   <dl className="grid gap-2 sm:grid-cols-2 text-sm">
                     <div><dt className="text-textMuted">Версия</dt><dd>{appUpdateConfig.version}</dd></div>
                     <div><dt className="text-textMuted">Канал</dt><dd>Стабильный</dd></div>
-                    <div><dt className="text-textMuted">Статус</dt><dd>{appUpdateConfig.status.state === "unavailable" && appUpdateConfig.status.reason}</dd></div>
-                    <div><dt className="text-textMuted">Последняя проверка</dt><dd>Проверок пока не было</dd></div>
+                    <div><dt className="text-textMuted">Статус</dt><dd role="status">{updateResult.message}</dd></div>
+                    <div><dt className="text-textMuted">Последняя успешная проверка</dt><dd>{updateResult.checkedAt ? new Date(updateResult.checkedAt).toLocaleString("ru") : "Проверок пока не было"}</dd></div>
                   </dl>
                   <label className="flex items-center gap-2"><UI.Switch checked={Boolean(profile.app_update_auto_check)}
                     onChange={(event) => updateField("app_update_auto_check", event.target.checked)} /> Автоматическая проверка</label>
-                  <p className="text-xs text-textMuted">Настройка сохранится после нажатия «Сохранить» и вступит в силу после подключения источника.</p>
-                  <UI.Button disabled>Проверить обновления</UI.Button>
+                  <UI.Button onClick={() => void releaseCheck.run()}>Проверить обновления</UI.Button>
                 </section>
                 <section className="sx-surface p-4 space-y-2">
                   <h4 className="font-semibold">Источник и история изменений</h4>
-                  <UI.Button disabled>GitHub Releases</UI.Button>
-                  <p className="text-xs text-textMuted">Переход к релизам и история будут доступны после подключения источника.</p>
+                  {appUpdateConfig.repository_published ? <BrowserLink url={appUpdateConfig.releasesUrl}>GitHub Releases</BrowserLink> : <UI.Button disabled>GitHub Releases</UI.Button>}
+                  {updateResult.release && <>
+                    <p className="whitespace-pre-wrap break-words">{updateResult.release.notes}</p>
+                    {updateResult.release.assets.filter(asset => typeof asset.name === "string" && Number.isFinite(asset.size)).map(asset =>
+                      <p key={asset.name}>{asset.name} · {(asset.size / 1048576).toFixed(1)} МиБ</p>)}
+                  </>}
                 </section>
               </div>}
               {tab === "about" && <div className="space-y-4">

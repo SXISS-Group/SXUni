@@ -34,7 +34,7 @@
     "publisher": "SX-Group",
     "copyright": "© 2026 SX-Group. Все права защищены.",
     "shortDescription": "SXUni — Оффлайн-расписание вузов и колледжей России",
-    "licenseFile": "LICENSE_RU.txt",
+    "licenseFile": "../PRIVACY.md",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

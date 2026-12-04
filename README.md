@@ -1,5 +1,7 @@
 # SXUni
 
+![Логотип SXUni](public/app-icon.png)
+
 Приложение SX-Group для расписания, заметок, локальных напоминаний и ассистента. Основные цели сборки — Windows и Android ARM64.
 
 - `npm run typecheck` проверяет приложение и конфигурацию Vite.

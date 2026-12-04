@@ -91,7 +91,6 @@ function Save-RoundPng([string]$SourcePath, [string]$DestPath, [int]$Size) {
 }
 
 $IconCustom = Join-Path $MediaDir "icon.png"
-$AkriyaCustom = Join-Path $MediaDir "akriya.png"
 
 if (-not (Test-Path $IconCustom)) {
     Write-Error "Не найден файл $IconCustom — положи туда свою PNG-иконку."
@@ -104,9 +103,6 @@ Save-ResizedSquarePng $IconCustom "$IconsDir\128x128.png" 128 0.0
 Save-ResizedSquarePng $IconCustom "$IconsDir\128x128@2x.png" 256 0.0
 Save-ResizedSquarePng $IconCustom "$IconsDir\icon.png" 512 0.0
 Save-ResizedSquarePng $IconCustom "$PublicDir\app-icon.png" 128 0.0
-if (Test-Path $AkriyaCustom) {
-    Save-ResizedSquarePng $AkriyaCustom "$PublicDir\akriya-avatar.png" 256 0.0
-}
 
 # HD icon.ico (256px)
 $pngBytes = [System.IO.File]::ReadAllBytes("$IconsDir\128x128@2x.png")

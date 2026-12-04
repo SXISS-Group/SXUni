@@ -1,4 +1,5 @@
 import { Motion } from "@sx-group/design-system";
+import { releaseCheck } from "./lib/updateConfig";
 import { NotificationCenter } from "./components/NotificationCenter";
 import { importAndroidNotices, readNotices, recordNotice } from "./lib/notificationHistory";
 import React, { useEffect, useRef, useState } from "react";
@@ -164,6 +165,13 @@ export const App: React.FC = () => {
   const refreshInterval = bootState?.profile?.schedule_refresh_minutes ?? 60;
   const refreshOnFocus = bootState?.profile?.schedule_refresh_focus ?? false;
   const refreshProvider = bootState?.profile?.uni_provider;
+  const checkAppUpdates = bootState?.profile?.app_update_auto_check;
+  useEffect(() => {
+    if (!checkAppUpdates) return;
+    void releaseCheck.run();
+    const timer = window.setInterval(() => void releaseCheck.run(), 24 * 60 * 60 * 1000);
+    return () => window.clearInterval(timer);
+  }, [checkAppUpdates]);
   useEffect(() => {
     if (!isAndroidDevice()) return;
     const readBackgroundSchedule = () => {

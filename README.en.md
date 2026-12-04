@@ -1,5 +1,7 @@
 # SXUni
 
+![SXUni logo](public/app-icon.png)
+
 SXUni by SX Group is a local-first timetable, notebook and optional AI study assistant for Windows and Android. The application supports TSUAB, KuzSTU, experimental SPbPU integration, CSV and iCalendar imports, and manually maintained schedules.
 
 SXUni requires no SX Group account, advertisements, or subscription. External AI providers may require an API key and bill independently.

@@ -7,6 +7,7 @@ mod profile_vault;
 pub mod sync;
 pub mod weather;
 mod schedule_refresh;
+mod release_metadata;
 #[cfg(target_os = "windows")]
 mod windows_notifications;
 
@@ -274,19 +275,14 @@ async fn ping_peer(peer_ip: String, peer_port: u16, certificate: String) -> Resu
 fn get_custom_media() -> CustomMediaAssets {
     let dir = resolve_custom_media_dir();
     let icon_path = dir.join("icon.png");
-    let akriya_path = dir.join("akriya.png");
 
     let icon_data_url = std::fs::read(&icon_path)
         .ok()
         .map(|b| format!("data:image/png;base64,{}", encode_base64(&b)));
 
-    let akriya_data_url = std::fs::read(&akriya_path)
-        .ok()
-        .map(|b| format!("data:image/png;base64,{}", encode_base64(&b)));
-
     CustomMediaAssets {
         icon_data_url,
-        akriya_data_url,
+        akriya_data_url: None,
         media_folder_path: dir.to_string_lossy().to_string(),
     }
 }
@@ -1001,6 +997,7 @@ pub fn run() {
             save_profile,
             sync_schedule,
             reschedule_windows_notifications,
+            release_metadata::check_release_metadata,
             open_external_https,
             upsert_manual_lesson,
             delete_lesson,
