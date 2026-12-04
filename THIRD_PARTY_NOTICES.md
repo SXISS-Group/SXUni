@@ -6,7 +6,8 @@
 - Inter Variable 4.1 распространяется по SIL Open Font License 1.1. [Полный текст](sx-modules/sx-theme/fonts/OFL-Inter.txt).
 - Bundled SQLite распространяется в public domain. [Условия SQLite](https://www.sqlite.org/copyright.html).
 - Windows WebView2 Runtime устанавливается отдельно загрузчиком Microsoft. Для него действуют условия Microsoft.
-- Android: [граф JVM-зависимостей](docs/ANDROID-DEPENDENCIES.md). Проверка текстов уведомлений AAR/JAR и компонентов установщика ещё открыта.
+- Android: [граф JVM-зависимостей](docs/ANDROID-DEPENDENCIES.md). Проверен 71 внешний архив AAR/JAR и вложенные JAR. Для JVM-компонентов действуют условия из этой таблицы и тексты, приложенные к инвентарю.
+- NSIS 3.13, включая компоненты сжатия, распространяется с исходным уведомлением NSIS COPYING (6cc665347be5). Дополнительный плагин Tauri NSIS Utils — MIT OR Apache-2.0 (db6ab7da99a2, 4bf96504d6e8).
 
 | Экосистема | Компонент | Версия | Лицензия | Тексты |
 |---|---|---|---|---|

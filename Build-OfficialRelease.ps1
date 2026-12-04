@@ -40,7 +40,12 @@ try {
     $apk = & ./Build-Android.ps1 -Release -Official -KeystorePath $AndroidKeystore -KeyAlias $AndroidKeyAlias |
         Select-Object -Last 1
     if (-not (Test-Path -LiteralPath $apk -PathType Leaf)) { throw 'Signed APK was not produced.' }
-    $files = @($installer, "$installer.sig", $apk)
+    $notices = Join-Path $PSScriptRoot 'releases/SXUni-Licenses.zip'
+    Compress-Archive -LiteralPath @(
+        'LICENSE', 'THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_LICENSES.txt',
+        'docs/ANDROID-DEPENDENCIES.md', 'sx-modules/sx-theme/fonts/OFL-Inter.txt'
+    ) -DestinationPath $notices -Force
+    $files = @($installer, "$installer.sig", $apk, $notices)
     $hashes = Get-FileHash -LiteralPath $files -Algorithm SHA256
     $hashes | ForEach-Object { '{0}  {1}' -f $_.Hash.ToLowerInvariant(), (Split-Path $_.Path -Leaf) } |
         Set-Content -LiteralPath (Join-Path $PSScriptRoot 'releases/SHA256SUMS.txt') -Encoding ascii

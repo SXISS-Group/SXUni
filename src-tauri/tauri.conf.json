@@ -36,6 +36,13 @@
     "copyright": "© 2026 SX-Group. Все права защищены.",
     "shortDescription": "SXUni — Оффлайн-расписание вузов и колледжей России",
     "licenseFile": "../PRIVACY.md",
+    "resources": {
+      "../LICENSE": "licenses/LICENSE",
+      "../THIRD_PARTY_NOTICES.md": "licenses/THIRD_PARTY_NOTICES.md",
+      "../THIRD_PARTY_LICENSES.txt": "licenses/THIRD_PARTY_LICENSES.txt",
+      "../docs/ANDROID-DEPENDENCIES.md": "licenses/ANDROID-DEPENDENCIES.md",
+      "../sx-modules/sx-theme/fonts/OFL-Inter.txt": "licenses/OFL-Inter.txt"
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

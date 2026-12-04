@@ -11,3 +11,5 @@ $env:ANDROID_HOME = Join-Path $env:LOCALAPPDATA 'Android\Sdk'
 ```
 
 Android запрашивает пароль через apksigner. Скрипт проверяет подпись и только затем перемещает готовый APK в releases. Windows создаёт отдельный файл .sig. Формат метаданных описан в UPDATES.md. Для GitHub Release APK должен называться SXUni-Android-arm64.apk.
+
+Архив SXUni-Licenses.zip входит в SHA256SUMS.txt и распространяется вместе с EXE и APK. Эти же тексты находятся в каталоге licenses установленного Windows-приложения и в assets/licenses внутри APK.
